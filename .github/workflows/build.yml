@@ -1,0 +1,21 @@
+name: FaceBall Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Unpack FaceBall
+        run: |
+          unzip -o FaceBallMiDok.zip -d project
+          find project -name project.godot
+
+      - name: Check project
+        run: |
+          echo "Project archive unpacked"
